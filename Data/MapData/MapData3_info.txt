@@ -1,0 +1,27 @@
+[MODELS]
+MODEL_COUNT=6
+CELL_SIZE=200.000031
+0=Block_Grass.mv1
+1=Block_Metal.mv1
+2=Block_Cheese.mv1
+3=Block_Coal.mv1
+4=Block_Crate.mv1
+5=Block_Stone.mv1
+
+[LAYERS]
+LAYER_COUNT=3
+
+[LAYER_0]
+NAME=Layer 1
+HEIGHT=0
+VISIBLE=1
+
+[LAYER_1]
+NAME=Layer 2
+HEIGHT=1
+VISIBLE=1
+
+[LAYER_2]
+NAME=Layer 3
+HEIGHT=2
+VISIBLE=1
