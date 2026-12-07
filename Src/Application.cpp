@@ -36,6 +36,9 @@ void Application::Init(void)
 	SetGraphMode(SCREEN_SIZE_X, SCREEN_SIZE_Y, 32);
 	ChangeWindowMode(true);
 
+	// ウィンドウのリサイズを禁止する
+	SetWaitVSyncFlag(FALSE);
+
 	// DxLibの初期化
 	SetUseDirect3DVersion(DX_DIRECT3D_11);
 	isInitFail_ = false;
@@ -73,9 +76,35 @@ void Application::Run(void)
 	InputManager& inputManager = InputManager::GetInstance();
 	SceneManager& sceneManager = SceneManager::GetInstance();
 
+	// フレームレートの設定
+	const int targetFps = 60;
+	const LONGLONG frameTimeUs = 1000000 / targetFps;
+	LONGLONG prevTime = GetNowHiPerformanceCount();
+
 	// ゲームループ
 	while (ProcessMessage() == 0 && CheckHitKey(KEY_INPUT_ESCAPE) == 0)
 	{
+		// フレームレート制御
+		LONGLONG nowTime = GetNowHiPerformanceCount();
+		LONGLONG elapsedTime = nowTime - prevTime;
+
+		// 前回のフレームからの経過時間が目標フレーム時間より短い場合、待機する
+		if (elapsedTime < frameTimeUs)
+		{
+			int waitMs = static_cast<int>((frameTimeUs - elapsedTime) / 1000);
+			if (waitMs > 0)
+			{
+				WaitTimer(waitMs);
+			}
+
+			// 端数のマイクロ秒を合わせて60FPSにぴったり揃える
+			while ((GetNowHiPerformanceCount() - prevTime) < frameTimeUs)
+			{
+			}
+		}
+
+		// 基準時刻を更新
+		prevTime = GetNowHiPerformanceCount();
 
 		inputManager.Update();
 		sceneManager.Update();
