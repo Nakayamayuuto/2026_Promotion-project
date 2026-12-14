@@ -63,7 +63,7 @@ void WeaponAxe::Use(VECTOR pos, VECTOR dir)
 
 	// ˆÚ“®•ûŒü‚É‰ñ“]
 	angles_.x = 0.0f;
-	angles_.y += atan2f(moveDir_.x, moveDir_.z);
+	angles_.y = 0.0f;
 	angles_.z = 0.0f;
 
 	MV1SetRotationXYZ(modelId_, angles_);
@@ -73,6 +73,7 @@ void WeaponAxe::Load(void)
 {
 	// ƒ‚ƒfƒ‹‚Ìƒ[ƒh
 	modelId_ = MV1LoadModel((Application::PATH_MODEL + "Weapon/Axe_Wood.mv1").c_str());
+
 }
 
 void WeaponAxe::SetParam(void)

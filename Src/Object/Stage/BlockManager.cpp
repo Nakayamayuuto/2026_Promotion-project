@@ -72,8 +72,7 @@ bool BlockManager::IsCollisionLine(VECTOR topPos, VECTOR downPos, MV1_COLL_RESUL
 {
 	bool isHit = false;
 
-	// ヒットしたY座標の最大値
-	//float maxHitY = -999999.0f;
+
 
 	for (int y = 0; y < NUM_BLOCK_Y; y++)
 	{
@@ -148,7 +147,7 @@ bool BlockManager::IsCollisionWall(VECTOR centerPos, float radius, VECTOR* outPu
 							continue;
 						}
 
-						// 弾の中心からポリゴンの最新の接点までのベクトル
+						// 球体の中心からポリゴンの最新の接点までのベクトル
 						VECTOR diff = VSub(currentCenter, poly.HitPosition);
 						diff.y = 0.0f;
 						float dist = VSize(diff);

@@ -9,6 +9,7 @@
 #include "./Weapon/WeaponBase.h"
 #include "./Weapon/WeaponPunch.h"
 #include "./Weapon/WeaponAxe.h"
+#include "./Weapon/WeaponBoomeran.h"
 
 Player::Player(void)
 {
@@ -64,11 +65,19 @@ void Player::Init(void)
 	hp_ = MAX_HP;
 
 	// 武器の初期化
+	// パンチ
 	weaponPunch_ = new WeaponPunch();
 	weaponPunch_->Init(WeaponBase::TYPE::PUNCH);
 
-	wepaonAxe_ = new WeaponAxe();
-	wepaonAxe_->Init(WeaponBase::TYPE::AXE);
+	// 斧
+	weapaonAxe_ = new WeaponAxe();
+	weapaonAxe_->Init(WeaponBase::TYPE::AXE);
+
+	// ブーメラン
+	weapaonBoomeran_ = new WeaponBoomeran();
+	weapaonBoomeran_->Init(WeaponBase::TYPE::BOOMERAN);
+	weapaonBoomeran_->SetPlayer(this);
+
 
 	// 初期武器はパンチ
 	useWeapon_ = weaponPunch_;
@@ -310,7 +319,10 @@ void Player::ProcessAttack(void)
 			useWeapon_ = weaponPunch_;
 			break;
 		case WeaponBase::TYPE::AXE:
-			useWeapon_ = wepaonAxe_;
+			useWeapon_ = weapaonAxe_;
+			break;
+		case WeaponBase::TYPE::BOOMERAN:
+			useWeapon_ = weapaonBoomeran_;
 			break;
 		}
 	}

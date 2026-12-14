@@ -26,11 +26,17 @@ void HpManager::Init(void)
 	imgHeartLost_ = LoadGraph(path.c_str());
 
 	// 武器画像のロード
+	// パンチ
 	path = Application::PATH_IMAGE + "Punch.png";
 	imgWeaponPunch_ = LoadGraph(path.c_str());
 
+	// 斧
 	path = Application::PATH_IMAGE + "Axe.png";
 	imgWeaponAxe_ = LoadGraph(path.c_str());
+
+	// ブーメラン
+	path = Application::PATH_IMAGE + "Boomeran.png";
+	imgWeaponBoomeran_ = LoadGraph(path.c_str());
 
 
 	// ハートの構造体の初期化
@@ -123,6 +129,9 @@ void HpManager::Draw(void)
 	case WeaponBase::TYPE::AXE:
 		icon = imgWeaponAxe_;
 		break;
+	case WeaponBase::TYPE::BOOMERAN:
+		icon = imgWeaponBoomeran_;
+		break;
 	}
 	DrawRotaGraph(UI_WEAPON_POS_X, UI_WEAPON_POS_Y, 1.0f, 0.0f, icon, TRUE);
 
@@ -137,4 +146,5 @@ void HpManager::Release(void)
 	// 武器画像のメモリ解放
 	DeleteGraph(imgWeaponPunch_);
 	DeleteGraph(imgWeaponAxe_);
+	DeleteGraph(imgWeaponBoomeran_);
 }

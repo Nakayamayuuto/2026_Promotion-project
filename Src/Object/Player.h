@@ -8,6 +8,7 @@ class BlockManager;
 class WeaponBase;
 class WeaponPunch;
 class WeaponAxe;
+class WeaponBoomeran;
 class EnemyManager;
 
 class Player
@@ -193,7 +194,8 @@ private:
 	// 武器
 	WeaponBase* useWeapon_;
 	WeaponPunch* weaponPunch_;
-	WeaponAxe* wepaonAxe_;
+	WeaponAxe* weapaonAxe_;
+	WeaponBoomeran* weapaonBoomeran_;
 
 
 	// ブロックマネージャーのインスタンス

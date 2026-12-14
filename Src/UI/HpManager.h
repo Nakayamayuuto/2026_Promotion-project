@@ -70,6 +70,9 @@ private:
 	// 武器画像斧
 	int imgWeaponAxe_;
 
+	// 武器画像ブーメラン
+	int imgWeaponBoomeran_;
+
 	// ハート配列
 	std::vector<Heart> hearts_;
 };

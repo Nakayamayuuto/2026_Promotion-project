@@ -48,6 +48,7 @@
     <ClCompile Include="Src\Object\Weapon\WeaponBase.cpp" />
     <ClCompile Include="Src\Object\Weapon\WeaponPunch.cpp" />
     <ClCompile Include="Src\Object\Weapon\WeaponAxe.cpp" />
+    <ClCompile Include="Src\Object\Weapon\WeaponBoomeran.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\Object\Shot\ShotRock.h" />
@@ -79,6 +80,7 @@
     <ClInclude Include="Src\Object\Weapon\WeaponBase.h" />
     <ClInclude Include="Src\Object\Weapon\WeaponPunch.h" />
     <ClInclude Include="Src\Object\Weapon\WeaponAxe.h" />
+    <ClInclude Include="Src\Object\Weapon\WeaponBoomeran.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

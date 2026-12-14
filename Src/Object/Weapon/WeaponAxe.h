@@ -36,6 +36,7 @@ protected:
 	// ƒpƒ‰ƒ[ƒ^İ’è
 	void SetParam(void) override;
 
+	// •Ší‚ÌˆÚ“®ˆ—
 	void Move(void) override;
 
 private:
